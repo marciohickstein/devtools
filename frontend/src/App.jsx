@@ -2,6 +2,7 @@ import 'bootstrap';
 import '../node_modules/bootstrap/dist/css/bootstrap.css';
 import './App.css';
 import HashComponent from './components/HashComponent';
+import CrcComponent from './components/CrcComponent';
 import Base64Component from './components/Base64Component';
 import UrlComponent from './components/UrlComponent';
 import PortChecker from './components/PortChecker';
@@ -22,7 +23,7 @@ function App() {
             </div>
             <div>
               <h1 className="mb-0 fw-bold" style={{ fontSize: '1.5rem' }}>Dev Tools</h1>
-              <p className="mb-0 opacity-75" style={{ fontSize: '0.8rem' }}>Hash · Base64 · URL · Network · HTTP</p>
+              <p className="mb-0 opacity-75" style={{ fontSize: '0.8rem' }}>Hash · CRC32 · Base64 · URL · Network · HTTP</p>
             </div>
           </div>
         </div>
@@ -32,6 +33,11 @@ function App() {
               <li className="nav-item" role="presentation">
                 <button className="nav-link active" data-bs-toggle="tab" data-bs-target="#hash-pane" type="button" role="tab">
                   <i className="bi bi-hash me-1"></i>Hash
+                </button>
+              </li>
+              <li className="nav-item" role="presentation">
+                <button className="nav-link" data-bs-toggle="tab" data-bs-target="#crc32-pane" type="button" role="tab">
+                  <i className="bi bi-check2-square me-1"></i>CRC32
                 </button>
               </li>
               <li className="nav-item" role="presentation">
@@ -68,6 +74,9 @@ function App() {
         <div className="tab-content" id="mainTabContent">
           <div className="tab-pane fade show active" id="hash-pane" role="tabpanel">
             <HashComponent />
+          </div>
+          <div className="tab-pane fade" id="crc32-pane" role="tabpanel">
+            <CrcComponent />
           </div>
           <div className="tab-pane fade" id="base64-tab-pane" role="tabpanel">
             <Base64Component />
